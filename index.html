@@ -762,6 +762,18 @@ html,body{overscroll-behavior-x:none}
 .tapic .rip{top:2px;left:47%;width:22px;height:22px;margin-left:-12px}
 .taptx{text-shadow:0 1px 6px rgba(30,45,35,.5)}
 </style>
+<style>
+/* Khối ngày giờ gọn trong Thông tin lễ cưới */
+#cer{text-align:center;margin-top:26px}
+#cer .xck{font:500 12px/1 "Montserrat",sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+#cer .xcw{font:400 16px/1.3 "Montserrat",sans-serif;letter-spacing:.08em;color:var(--ivory);margin:0}
+#cer .xcd{white-space:nowrap;font:300 clamp(46px,14vw,64px)/1.05 "Crimson Pro",serif;color:var(--ivory);margin:6px 0 4px;letter-spacing:.02em}
+#cer .xcd i{font-style:normal;color:var(--gold);padding:0 .06em}
+#cer .xcl{font:400 13px/1.4 "Montserrat",sans-serif;color:rgba(251,247,238,.72);margin:0}
+#cer .xcr{display:block;width:56px;height:1px;margin:20px auto 16px;background:linear-gradient(90deg,rgba(233,217,180,0),rgba(233,217,180,.9),rgba(233,217,180,0))}
+#cer .xcp{font:400 19px/1.35 "Crimson Pro",serif;color:var(--ivory);margin:0}
+#cer .xca{font:400 13.5px/1.45 "Montserrat",sans-serif;color:rgba(251,247,238,.78);margin:4px 0 0}
+</style>
 <script>
 {
 const PHOTOS=['img/b01.jpg','img/b02.jpg','img/b03.jpg','img/b04.jpg','img/b05.jpg','img/b06.jpg','img/b19.jpg','img/b07.jpg','img/b08.jpg','img/b09.jpg','img/b10.jpg','img/b11.jpg','img/b12.jpg','img/b20.jpg','img/b13.jpg','img/b14.jpg','img/b15.jpg','img/b16.jpg','img/b17.jpg','img/b18.jpg'];
@@ -1072,9 +1084,17 @@ function render(){
   for(const k of ['trai','gai']){const a=$('tab-'+k);if(k===side)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   document.querySelector('.hero .cap').textContent='LỄ THÀNH HÔN';$('heroDate').textContent='27.12.2026';$('heroWd').textContent='Chủ Nhật';$('heroLunar').textContent=s.heroLunar;
   const c=s.cer;
-  $('cer').innerHTML=`<p class="lbl">${esc(pick(c.lbl))}</p><p class="pl">${esc(c.pl)}</p>
-    <div class="dateblk"><span>${esc(c.wd)}</span><b>${esc(c.dd)}</b><span>${esc(c.mm)}</span></div>
-    <p class="tm num">${esc(c.tm)}</p><p class="lu">${esc(c.lu)}</p>`;
+  {const kind=/TIỆC/.test(pick(c.lbl))?'Tiệc Cưới':'Lễ Thành Hôn';
+   const hh=(c.tm.match(/\d{1,2}:\d{2}/)||[''])[0];
+   const mo=(c.mm.match(/\d+/)||[''])[0];
+   const lu=c.lu.replace(/^Tức ngày (\d+) tháng (\d+) năm (.+)$/,'Âm lịch $1/$2 · $3');
+   const m=c.pl.match(/^(.*?),\s*((?:Khách sạn|Xã|Phường|Thôn).*)$/);const p1=m?m[1]:c.pl,p2=m?m[2]:'';
+   $('cer').innerHTML=`<p class="xck">${esc(kind)}</p>
+    <p class="xcw num">${esc(hh)} · ${esc(c.wd)}</p>
+    <p class="xcd num">${esc(c.dd)}<i>.</i>${esc(mo)}<i>.</i>2026</p>
+    <p class="xcl">${esc(lu)}</p>
+    <span class="xcr"></span>
+    <p class="xcp">${esc(p1)}</p>${p2?`<p class="xca">${esc(p2)}</p>`:''}`;}
   $('evList').innerHTML=s.ev.map(e=>`<article class="paper pcard">${corners}
     <div class="head"><span class="hy" aria-hidden="true">囍</span><h3>${esc(pick(e.title))}</h3>${pick(e.sub)?`<p>${esc(pick(e.sub))}</p>`:''}</div>
     <div class="t${e.time?'':' blank'}">${e.time?esc(e.time):'…… giờ ……'}</div>
