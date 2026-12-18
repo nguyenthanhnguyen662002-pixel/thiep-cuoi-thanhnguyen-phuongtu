@@ -785,6 +785,10 @@ html,body{overscroll-behavior-x:none}
 .guestline span{text-align:center;overflow-wrap:anywhere}
 .guestline.long span{font-size:clamp(24px,6.6vw,32px)!important;line-height:1.15}
 </style>
+<style>
+/* Khi có tên khách: dây đàn mờ dần trước khi tới dòng Kính gửi */
+.hasguest .gtr svg{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 26%,rgba(0,0,0,.1) 37%,rgba(0,0,0,.1) 57%,#000 66%,#000 72%,rgba(0,0,0,.06) 82%,transparent 88%);mask-image:linear-gradient(to bottom,#000 0%,#000 26%,rgba(0,0,0,.1) 37%,rgba(0,0,0,.1) 57%,#000 66%,#000 72%,rgba(0,0,0,.06) 82%,transparent 88%)}
+</style>
 <script>
 {
 const PHOTOS=['img/b01.jpg','img/b02.jpg','img/b03.jpg','img/b04.jpg','img/b05.jpg','img/b06.jpg','img/b19.jpg','img/b07.jpg','img/b08.jpg','img/b09.jpg','img/b10.jpg','img/b11.jpg','img/b12.jpg','img/b20.jpg','img/b13.jpg','img/b14.jpg','img/b15.jpg','img/b16.jpg','img/b17.jpg','img/b18.jpg'];
