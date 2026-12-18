@@ -49,7 +49,27 @@ main{padding:10px 18px 48px;max-width:520px;margin:0 auto}
 .go svg{width:16px;height:16px}
 .foot{text-align:center;margin:26px 0 0;font:400 13px/1.6 "Montserrat",sans-serif;color:rgba(251,247,238,.72)}
 .foot .hy{display:block;font:400 26px/1 "Crimson Pro",serif;color:var(--ivory);text-shadow:0 0 8px rgba(255,240,200,.8),0 0 18px rgba(233,217,180,.5);margin-bottom:8px}
-@media (prefers-reduced-motion:reduce){.hero img,.opt,.opt::before{animation:none}.opt{opacity:1;transform:none}}
+.back{display:inline-block;margin:6px 0 16px;color:var(--gold);text-decoration:none;font:500 13px/1 "Montserrat",sans-serif;letter-spacing:.08em}
+.card{border-radius:24px;padding:22px;margin-bottom:16px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(233,217,180,.45);box-shadow:0 18px 40px rgba(30,45,35,.22),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:center}
+.card .k{justify-content:center;gap:12px}
+.card.rv{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.75,.2,1) forwards}
+.card.rv+.card.rv{animation-delay:.12s}
+.kind{margin:14px 0 6px;font:400 22px/1.2 "Crimson Pro",serif}
+.w{margin:0;font-size:15px;letter-spacing:.08em}
+.dd{margin:4px 0;font:300 clamp(46px,14vw,60px)/1.05 "Crimson Pro",serif}
+.lu{margin:0;font-size:13px;color:rgba(251,247,238,.75)}
+.cdn{display:inline-block;margin:12px 0 0;padding:6px 14px;border-radius:999px;border:1px solid rgba(233,217,180,.5);font-size:12.5px;letter-spacing:.06em;color:var(--gold)}
+.ln{display:block;width:56px;height:1px;margin:18px auto 14px;background:linear-gradient(90deg,rgba(233,217,180,0),rgba(233,217,180,.9),rgba(233,217,180,0))}
+.pl{margin:0;font:400 20px/1.35 "Crimson Pro",serif}
+.ad{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:rgba(251,247,238,.8)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--ivory);color:var(--sage3);text-decoration:none;font:500 13.5px/1 "Montserrat",sans-serif}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid rgba(251,247,238,.6)}
+.btn svg{width:16px;height:16px}
+.fam .pr{margin:12px 0 0;font:400 19px/1.45 "Crimson Pro",serif}
+.inv{text-align:center;margin:18px 8px 0;font:400 18px/1.5 "Crimson Pro",serif;color:rgba(251,247,238,.9)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.hero img,.opt,.opt::before,.card.rv{animation:none}.opt,.card.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -59,37 +79,76 @@ main{padding:10px 18px 48px;max-width:520px;margin:0 auto}
   <h1 class="names"><span>Thành Nguyên</span><span><i>&amp;</i>Phương Tú</span></h1>
 </header>
 <main>
-  <p class="lead" id="lead">Chọn lễ để xem thông tin</p>
-
-  <a class="opt" id="optTrai" href="/#nha-trai">
-    <div class="k"><span>Lễ nhà Trai</span><b>囍</b></div>
-    <p class="d">27.12.2026<small>17:00 · Chủ Nhật</small></p>
-    <p class="p">Sảnh 3, Tầng 1 – Diamond Palace</p>
-    <p class="a">Khách sạn Giao tế Nghệ An, Vinh</p>
-    <span class="go">Xem thông tin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
-  <a class="opt" id="optGai" href="/#nha-gai">
-    <div class="k"><span>Lễ nhà Gái</span><b>囍</b></div>
-    <p class="d">26.12.2026<small>16:00 · Thứ Bảy</small></p>
-    <p class="p">Nhà Văn Hóa Dị Nậu</p>
-    <p class="a">Xã Tây Phương, Hà Nội</p>
-    <span class="go">Xem thông tin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-
+  <section id="pick">
+    <p class="lead" id="lead">Chọn lễ để xem thông tin</p>
+    <a class="opt" href="#nha-trai" data-s="trai">
+      <div class="k"><span>Lễ nhà Trai</span><b>囍</b></div>
+      <p class="d">27.12.2026<small>17:00 · Chủ Nhật</small></p>
+      <p class="p">Diamond Palace · Vinh, Nghệ An</p>
+      <span class="go">Xem thông tin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="opt" href="#nha-gai" data-s="gai">
+      <div class="k"><span>Lễ nhà Gái</span><b>囍</b></div>
+      <p class="d">26.12.2026<small>16:00 · Thứ Bảy</small></p>
+      <p class="p">Nhà Văn Hóa Dị Nậu · Tây Phương, Hà Nội</p>
+      <span class="go">Xem thông tin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </section>
+  <section id="detail" hidden></section>
   <p class="foot"><span class="hy" aria-hidden="true">囍</span>Nguyên &amp; Tú</p>
 </main>
 <script>
 (()=>{
-  const q=new URLSearchParams(location.search);
-  const formal=/bo-?me|trang-trong/.test(q.get('v')||'');
-  const ten=(q.get('ten')||'').trim();
-  const sfx=formal?'-bo-me':'';
-  const qs=ten?'?ten='+encodeURIComponent(ten):'';
-  document.getElementById('optTrai').href='/'+qs+'#nha-trai'+sfx;
-  document.getElementById('optGai').href='/'+qs+'#nha-gai'+sfx;
-  if(formal)document.getElementById('lead').textContent='Kính mời Quý khách chọn lễ';
-  if(ten)document.getElementById('lead').textContent=(formal?'Kính gửi ':'Gửi ')+ten;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gcal=(t,a,b,l)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(t)+'&dates='+a+'/'+b+'&location='+encodeURIComponent(l);
+const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const D={
+ trai:{name:'Lễ nhà Trai',kind:'Lễ Thành Hôn & Tiệc Cưới',time:'17:00',wd:'Chủ Nhật',date:'27.12.2026',lunar:'Âm lịch 19/11 · Bính Ngọ',
+  place:'Sảnh 3, Tầng 1 – Diamond Palace',addr:'Khách sạn Giao tế Nghệ An, số 9 Hồ Tùng Mậu, Phường Thành Vinh, Tỉnh Nghệ An',
+  mapUrl:map('Khách sạn Giao tế Nghệ An, 9 Hồ Tùng Mậu, Vinh, Nghệ An'),
+  cal:gcal('Đám cưới Thành Nguyên & Phương Tú','20261227T100000Z','20261227T140000Z','Diamond Palace, Khách sạn Giao tế Nghệ An, 9 Hồ Tùng Mậu, Vinh, Nghệ An'),
+  famT:'Nhà trai',fam:['Ông Nguyễn Văn Long','Bà Nguyễn Thị Trà'],famA:'Số 15, Ngõ 86 Nguyễn Đình Chiểu, Khối 3 Lê Lợi, Phường Thành Vinh, Tỉnh Nghệ An',
+  t:'2026-12-27T17:00:00+07:00'},
+ gai:{name:'Lễ nhà Gái',kind:'Tiệc Cưới',time:'16:00',wd:'Thứ Bảy',date:'26.12.2026',lunar:'Âm lịch 18/11 · Bính Ngọ',
+  place:'Nhà Văn Hóa Dị Nậu',addr:'Xã Tây Phương, Thành phố Hà Nội',
+  mapUrl:'https://maps.app.goo.gl/jijCbx1Ctku6E9jGA',
+  cal:gcal('Đám cưới Thành Nguyên & Phương Tú','20261226T090000Z','20261226T120000Z','Nhà Văn Hóa Dị Nậu, Xã Tây Phương, Hà Nội'),
+  famT:'Nhà gái',fam:['Ông Nguyễn Đình Tuyến','Bà Nguyễn Thị Nhẫn'],famA:'Thôn Canh Nậu 3, Xã Tây Phương, Thành phố Hà Nội',
+  t:'2026-12-26T16:00:00+07:00'}
+};
+const pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const calI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+function left(t){const ms=new Date(t)-Date.now();if(ms<=0)return'';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);return d>0?`Còn ${d} ngày ${h} giờ`:`Còn ${h} giờ nữa`}
+function show(){
+  const k=location.hash==='#nha-trai'?'trai':location.hash==='#nha-gai'?'gai':'';
+  $('pick').hidden=!!k;$('detail').hidden=!k;
+  if(!k){return}
+  const e=D[k];const cd=left(e.t);
+  $('detail').innerHTML=`<a class="back" href="#">← Chọn lễ khác</a>
+   <div class="card rv">
+     <div class="k"><span>${esc(e.name)}</span><b>囍</b></div>
+     <p class="kind">${esc(e.kind)}</p>
+     <p class="w">${esc(e.time)} · ${esc(e.wd)}</p>
+     <p class="dd">${esc(e.date)}</p>
+     <p class="lu">${esc(e.lunar)}</p>
+     ${cd?`<p class="cdn">${esc(cd)}</p>`:''}
+     <span class="ln"></span>
+     <p class="pl">${esc(e.place)}</p>
+     <p class="ad">${esc(e.addr)}</p>
+     <div class="btns"><a class="btn" href="${esc(e.mapUrl)}" target="_blank" rel="noopener">${pin}Chỉ đường</a><a class="btn ghost" href="${esc(e.cal)}" target="_blank" rel="noopener">${calI}Thêm vào lịch</a></div>
+   </div>
+   <div class="card rv fam">
+     <div class="k"><span>${esc(e.famT)}</span></div>
+     <p class="pr">${e.fam.map(esc).join('<br>')}</p>
+     <p class="ad">${esc(e.famA)}</p>
+   </div>
+   <p class="inv">Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi.</p>`;
+  window.scrollTo({top:Math.max(0,$('detail').getBoundingClientRect().top+scrollY-12),behavior:'smooth'});
+}
+addEventListener('hashchange',show);show();
+const ten=(new URLSearchParams(location.search).get('ten')||'').trim();
+if(ten)$('lead').textContent='Kính gửi '+ten;
 })();
 </script>
 </body>
